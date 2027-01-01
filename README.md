@@ -2,6 +2,8 @@
 
 A portable system information, device inventory and software list tool for **Windows XP through Windows 11**.
 
+**Join the Discord:** [Windows NT 6.x Community](https://discord.gg/6FQtHUmU57)
+
 Run xSpec32 on any PC to see its hardware and Windows details, save the machine into an organised **Device List**, and keep a list of the software each PC needs, with download links you can fetch and install in one go. Keep one copy on a USB stick for every computer you work on.
 
 - No installer, no runtimes, no admin rights for normal use.
