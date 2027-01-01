@@ -1,0 +1,141 @@
+#include <windows.h>
+#include <commctrl.h>
+#include "resource.h"
+#include "version.h"
+
+IDI_APP ICON "app.ico"
+
+IDI_LOGO_XP    ICON "logos/winxp.ico"
+IDI_LOGO_VISTA ICON "logos/winvista.ico"
+IDI_LOGO_7     ICON "logos/win7.ico"
+IDI_LOGO_8_10  ICON "logos/win8-10.ico"
+
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About xSpec32...", IDM_HELP_ABOUT
+    END
+END
+
+IDD_ABOUT DIALOGEX 0, 0, 236, 110
+STYLE DS_MODALFRAME | DS_SHELLFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "About xSpec32"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    CONTROL         "", IDC_ABOUT_ICON, "Static", SS_ICON, 12, 12, 32, 32
+    LTEXT           "xSpec32", IDC_ABOUT_NAME, 54, 10, 172, 14, SS_NOPREFIX
+    LTEXT           "", IDC_ABOUT_VERSION, 54, 26, 172, 9, SS_NOPREFIX
+    LTEXT           "Scans PCs, keeps an inventory of your devices and the software each one needs.",
+                    -1, 54, 40, 172, 18, SS_NOPREFIX
+    LTEXT           "Vibecoded by XMTLXY\nhttps://github.com/XMTLXY",
+                    -1, 54, 62, 172, 18, SS_NOPREFIX
+    DEFPUSHBUTTON   "OK", IDOK, 176, 88, 50, 14
+END
+
+IDD_QUEUE_ITEM DIALOGEX 0, 0, 290, 136
+STYLE DS_MODALFRAME | DS_SHELLFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Queue item options"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT           "", IDC_QI_FILE, 10, 10, 270, 9, SS_NOPREFIX | SS_PATHELLIPSIS
+    LTEXT           "Arguments (optional). Only add switches you know this installer supports, e.g. /s or /quiet:",
+                    -1, 10, 26, 270, 18
+    EDITTEXT        IDC_QI_ARGS, 10, 46, 270, 13, ES_AUTOHSCROLL
+    AUTOCHECKBOX    "Run as &administrator (installers and .bat files; on by default for .bat)", IDC_QI_ADMIN, 10, 66, 270, 10
+    AUTOCHECKBOX    "&Stop the queue if this item fails", IDC_QI_STOPFAIL, 10, 80, 270, 10
+    AUTOCHECKBOX    "&Force install (drivers only: even if not newer than the current driver)", IDC_QI_FORCE, 10, 94, 270, 10
+    DEFPUSHBUTTON   "OK", IDOK, 176, 114, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 230, 114, 50, 14
+END
+
+IDD_QUEUE_MATCH DIALOGEX 0, 0, 590, 240
+STYLE DS_MODALFRAME | DS_SHELLFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Add drivers to the queue"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT           "", IDC_QM_SUMMARY, 8, 8, 574, 18, SS_NOPREFIX
+    CONTROL         "", IDC_QM_LIST, "SysListView32",
+                    LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP,
+                    8, 30, 574, 180
+    PUSHBUTTON      "Tick &all", IDC_QM_ALL, 8, 218, 60, 14
+    PUSHBUTTON      "Tick &none", IDC_QM_NONE, 72, 218, 60, 14
+    DEFPUSHBUTTON   "Add ticked to &queue", IDOK, 448, 218, 80, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 532, 218, 50, 14
+END
+
+IDD_PICK_DEVICE DIALOGEX 0, 0, 300, 250
+STYLE DS_MODALFRAME | DS_SHELLFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Add a driver to the queue"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT           "Choose the device the driver is for, then the driver: one .inf file, or a folder to search (subfolders included). Devices with a driver problem have a warning icon.",
+                    -1, 10, 8, 280, 26
+    CONTROL         "", IDC_DP_TREE, "SysTreeView32",
+                    TVS_HASLINES | TVS_LINESATROOT | TVS_HASBUTTONS | TVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP,
+                    10, 36, 280, 184
+    PUSHBUTTON      "Use an .&inf file...", IDC_DP_INF, 10, 228, 86, 14
+    PUSHBUTTON      "Search a &folder...", IDC_DP_FOLDER, 100, 228, 86, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 240, 228, 50, 14
+END
+
+IDD_INF_MATCH DIALOGEX 0, 0, 590, 240
+STYLE DS_MODALFRAME | DS_SHELLFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Which devices is this driver for?"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT           "", IDC_IM_SUMMARY, 8, 8, 574, 18, SS_NOPREFIX
+    CONTROL         "", IDC_IM_LIST, "SysListView32",
+                    LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_BORDER | WS_TABSTOP,
+                    8, 30, 574, 180
+    PUSHBUTTON      "&Install for this device", IDC_IM_INSTALL, 8, 218, 100, 14
+    PUSHBUTTON      "Add to Install &Queue", IDC_IM_QUEUE, 112, 218, 100, 14
+    DEFPUSHBUTTON   "Close", IDCANCEL, 532, 218, 50, 14
+END
+
+// Resizable: the controls are laid out in code (NoteDlgProc in gui_browse.cpp).
+IDD_NOTE DIALOGEX 0, 0, 420, 300
+STYLE DS_SHELLFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MAXIMIZEBOX
+CAPTION "Note"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    LTEXT           "&Title:", IDC_NOTE_TITLE_LBL, 8, 10, 24, 8
+    EDITTEXT        IDC_NOTE_TITLE, 34, 8, 240, 13, ES_AUTOHSCROLL
+    LTEXT           "&Folder:", IDC_NOTE_FOLDER_LBL, 282, 10, 26, 8
+    COMBOBOX        IDC_NOTE_FOLDER, 310, 8, 102, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_NOTE_TEXT, 8, 26, 404, 246,
+                    ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "&Save", IDOK, 308, 278, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 362, 278, 50, 14
+END
+
+// Software tab: dialogs, keyboard shortcuts and the HTTPS certificate bundle
+#include "software.rc"
+
+// 1 = CREATEPROCESS_MANIFEST_RESOURCE_ID, 24 = RT_MANIFEST
+1 24 "app.manifest"
+
+// Shown in Explorer (Properties > Details) and Task Manager.
+1 VERSIONINFO
+FILEVERSION     XSPEC32_VERSION_NUM
+PRODUCTVERSION  XSPEC32_VERSION_NUM
+FILEOS          0x40004L
+FILETYPE        0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription",  "xSpec32"
+            VALUE "FileVersion",      XSPEC32_VERSION_STR
+            VALUE "InternalName",     "xSpec32"
+            VALUE "OriginalFilename", "xSpec32.exe"
+            VALUE "ProductName",      "xSpec32"
+            VALUE "ProductVersion",   XSPEC32_VERSION_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

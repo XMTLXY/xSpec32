@@ -1,0 +1,150 @@
+// software.rc - Software tab resources (included by app.rc). IDs: src\sw\sw_resource.h
+
+#include "sw/sw_resource.h"
+
+IDR_CACERT RCDATA "cacert.pem"
+
+// Only active while the Software tab is showing (see the message loop in main.cpp).
+IDR_SW_ACCEL ACCELERATORS
+BEGIN
+    "S", ID_FILE_SAVE, VIRTKEY, CONTROL
+    "F", ID_FOCUS_SEARCH, VIRTKEY, CONTROL
+    "W", ID_OPEN_WEBSITE, VIRTKEY, CONTROL
+    VK_UP, ID_ORDER_UP, VIRTKEY, CONTROL
+    VK_DOWN, ID_ORDER_DOWN, VIRTKEY, CONTROL
+    VK_INSERT, ID_ENTRY_ADD, VIRTKEY
+    VK_F5, ID_DOWNLOAD, VIRTKEY
+END
+
+IDD_ENTRY DIALOGEX 0, 0, 340, 312
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Software"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    LTEXT           "&Name:", -1, 7, 9, 50, 8
+    EDITTEXT        IDC_E_NAME, 60, 7, 273, 14, ES_AUTOHSCROLL
+    LTEXT           "&Category:", -1, 7, 27, 50, 8
+    COMBOBOX        IDC_E_CATEGORY, 60, 25, 273, 150, CBS_DROPDOWN | CBS_AUTOHSCROLL | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "&Website:", -1, 7, 45, 50, 8
+    EDITTEXT        IDC_E_WEBSITE, 60, 43, 213, 14, ES_AUTOHSCROLL
+    PUSHBUTTON      "&Open", IDC_E_OPENWEB, 279, 43, 54, 14
+    LTEXT           "Descri&ption:", -1, 7, 63, 50, 8
+    EDITTEXT        IDC_E_DESC, 60, 61, 273, 30, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    LTEXT           "No&tes:", -1, 7, 99, 50, 8
+    EDITTEXT        IDC_E_NOTES, 60, 97, 273, 30, ES_MULTILINE | ES_AUTOVSCROLL | ES_WANTRETURN | WS_VSCROLL
+    LTEXT           "&Step:", -1, 7, 135, 50, 8
+    EDITTEXT        IDC_E_STEP, 60, 133, 30, 14, ES_NUMBER
+    LTEXT           "1 = get first, 2 = after that, ...  Programs can share a step. Empty = no step.", -1, 96, 135, 237, 8
+    LTEXT           "Down&loads - one is enough. Add more only if some Windows versions need a different file:", -1, 7, 154, 326, 8
+    CONTROL         "", IDC_E_BUILDS, "SysListView32", LVS_REPORT | LVS_SHOWSELALWAYS | LVS_SINGLESEL | WS_BORDER | WS_TABSTOP, 7, 165, 270, 110
+    PUSHBUTTON      "&Add...", IDC_E_ADDBUILD, 283, 165, 50, 14
+    PUSHBUTTON      "&Edit...", IDC_E_EDITBUILD, 283, 182, 50, 14
+    PUSHBUTTON      "&Remove", IDC_E_REMOVEBUILD, 283, 199, 50, 14
+    PUSHBUTTON      "Move &up", IDC_E_UP, 283, 222, 50, 14
+    PUSHBUTTON      "Move &down", IDC_E_DOWN, 283, 239, 50, 14
+    LTEXT           "When several downloads suit a PC, the best match (or the first in the list) is used.", -1, 7, 279, 326, 8
+    DEFPUSHBUTTON   "OK", IDOK, 229, 293, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 283, 293, 50, 14
+END
+
+IDD_BUILD DIALOGEX 0, 0, 340, 300
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Download"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    LTEXT           "Direct download &address (URL) - extra lines are mirrors. Leave empty if there is only a web page:", -1, 7, 7, 326, 8
+    EDITTEXT        IDC_B_URLS, 7, 18, 326, 38, ES_MULTILINE | ES_AUTOVSCROLL | ES_AUTOHSCROLL | ES_WANTRETURN | WS_VSCROLL | WS_HSCROLL
+    LTEXT           "Download &page:", -1, 7, 62, 60, 8
+    EDITTEXT        IDC_B_PAGEURL, 70, 60, 199, 14, ES_AUTOHSCROLL
+    PUSHBUTTON      "Open pa&ge", IDC_B_OPENPAGE, 275, 60, 58, 14
+    LTEXT           "&File name:", -1, 7, 80, 60, 8
+    EDITTEXT        IDC_B_FILENAME, 70, 78, 199, 14, ES_AUTOHSCROLL
+    PUSHBUTTON      "From &URL", IDC_B_FROMURL, 275, 78, 58, 14
+    LTEXT           "&Version:", -1, 7, 98, 60, 8
+    EDITTEXT        IDC_B_VERSION, 70, 96, 90, 14, ES_AUTOHSCROLL
+    LTEXT           "&Label:", -1, 170, 98, 26, 8
+    EDITTEXT        IDC_B_LABEL, 198, 96, 135, 14, ES_AUTOHSCROLL
+    GROUPBOX        "Works on Windows (tick none = all versions)", -1, 7, 115, 326, 29
+    AUTOCHECKBOX    "XP", IDC_B_OS0, 15, 128, 40, 10
+    AUTOCHECKBOX    "Vista", IDC_B_OS1, 59, 128, 40, 10
+    AUTOCHECKBOX    "7", IDC_B_OS2, 103, 128, 40, 10
+    AUTOCHECKBOX    "8", IDC_B_OS3, 147, 128, 40, 10
+    AUTOCHECKBOX    "8.1", IDC_B_OS4, 191, 128, 40, 10
+    AUTOCHECKBOX    "10", IDC_B_OS5, 235, 128, 40, 10
+    AUTOCHECKBOX    "11", IDC_B_OS6, 279, 128, 40, 10
+    GROUPBOX        "Program type (tick none = any)", -1, 7, 148, 326, 29
+    AUTOCHECKBOX    "32-bit (x86)", IDC_B_X86, 15, 161, 70, 10
+    AUTOCHECKBOX    "64-bit (x64)", IDC_B_X64, 95, 161, 70, 10
+    LTEXT           "&Size (bytes):", -1, 7, 186, 60, 8
+    EDITTEXT        IDC_B_SIZE, 70, 184, 90, 14, ES_AUTOHSCROLL | ES_NUMBER
+    LTEXT           "SHA-&256:", -1, 7, 204, 60, 8
+    EDITTEXT        IDC_B_SHA, 70, 202, 263, 14, ES_AUTOHSCROLL
+    PUSHBUTTON      "&Calculate from a file on this PC...", IDC_B_HASHFILE, 70, 219, 130, 14
+    LTEXT           "Leave size and SHA-256 empty: they are filled in automatically after the first download.", -1, 7, 239, 326, 8
+    LTEXT           "Silent &install:", -1, 7, 257, 60, 8
+    EDITTEXT        IDC_B_SILENT, 70, 255, 263, 14, ES_AUTOHSCROLL
+    LTEXT           "e.g. /S   or   /quiet /norestart   or   /VERYSILENT (leave empty for normal setup)", -1, 70, 271, 263, 8
+    DEFPUSHBUTTON   "OK", IDOK, 229, 282, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 283, 282, 50, 14
+END
+
+IDD_CATEGORIES DIALOGEX 0, 0, 240, 180
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Categories"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    LISTBOX         IDC_C_LIST, 7, 7, 170, 166, LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_BORDER | WS_TABSTOP
+    PUSHBUTTON      "&Add...", IDC_C_ADD, 183, 7, 50, 14
+    PUSHBUTTON      "&Rename...", IDC_C_RENAME, 183, 24, 50, 14
+    PUSHBUTTON      "&Delete", IDC_C_DELETE, 183, 41, 50, 14
+    PUSHBUTTON      "Move &up", IDC_C_UP, 183, 64, 50, 14
+    PUSHBUTTON      "Move do&wn", IDC_C_DOWN, 183, 81, 50, 14
+    DEFPUSHBUTTON   "Close", IDOK, 183, 159, 50, 14
+END
+
+IDD_CHOOSE DIALOGEX 0, 0, 340, 196
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Choose version"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    LTEXT           "", IDC_CH_PROMPT, 7, 7, 326, 18
+    CONTROL         "", IDC_CH_LIST, "SysListView32", LVS_REPORT | LVS_SHOWSELALWAYS | LVS_SINGLESEL | LVS_NOSORTHEADER | WS_BORDER | WS_TABSTOP, 7, 28, 326, 118
+    AUTOCHECKBOX    "&Don't ask again this time - use the recommended version for the other programs", IDC_CH_REMEMBER, 7, 154, 326, 10
+    DEFPUSHBUTTON   "&Download", IDOK, 173, 175, 50, 14
+    PUSHBUTTON      "S&kip", IDC_CH_SKIP, 228, 175, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 283, 175, 50, 14
+END
+
+IDD_OPTIONS DIALOGEX 0, 0, 320, 196
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Software options"
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    GROUPBOX        "Downloads", -1, 7, 7, 306, 58
+    LTEXT           "Default download &folder:", -1, 15, 20, 290, 8
+    EDITTEXT        IDC_O_FOLDER, 15, 31, 186, 14, ES_AUTOHSCROLL
+    PUSHBUTTON      "&Browse...", IDC_O_BROWSE, 205, 31, 48, 14
+    PUSHBUTTON      "&Default", IDC_O_RESET, 257, 31, 48, 14
+    LTEXT           "Default is the Downloads folder in the xSpec32 folder (handy on a USB stick).", -1, 15, 49, 290, 8
+    GROUPBOX        "Versions", -1, 7, 70, 306, 72
+    LTEXT           "&Show versions for:", -1, 15, 85, 70, 8
+    COMBOBOX        IDC_O_TARGET, 88, 83, 217, 200, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    AUTOCHECKBOX    "&Hide programs that won't run on that Windows", IDC_O_ONLYCOMPAT, 15, 102, 290, 10
+    AUTOCHECKBOX    "&Ask which version to download when a program has several", IDC_O_ASKVER, 15, 115, 290, 10
+    LTEXT           "When this is off, the best version for the chosen Windows is downloaded.", -1, 27, 127, 280, 8
+    GROUPBOX        "Security", -1, 7, 147, 306, 25
+    AUTOCHECKBOX    "Allow &invalid HTTPS certificates (not recommended)", IDC_O_INSECURE, 15, 157, 290, 10
+    DEFPUSHBUTTON   "OK", IDOK, 209, 177, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 263, 177, 50, 14
+END
+
+IDD_INPUT DIALOGEX 0, 0, 240, 62
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION ""
+FONT 8, "MS Shell Dlg", 0, 0, 0x1
+BEGIN
+    LTEXT           "", IDC_I_PROMPT, 7, 7, 226, 8
+    EDITTEXT        IDC_I_EDIT, 7, 19, 226, 14, ES_AUTOHSCROLL
+    DEFPUSHBUTTON   "OK", IDOK, 129, 41, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 183, 41, 50, 14
+END

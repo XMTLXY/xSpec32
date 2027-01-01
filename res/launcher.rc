@@ -1,0 +1,33 @@
+// Resources for the top-level launcher (launcher\launcher.cpp): icon, manifest, version only.
+#include <windows.h>
+#include "resource.h"
+#include "version.h"
+
+IDI_APP ICON "app.ico"
+
+// 1 = CREATEPROCESS_MANIFEST_RESOURCE_ID, 24 = RT_MANIFEST
+1 24 "app.manifest"
+
+1 VERSIONINFO
+FILEVERSION     XSPEC32_VERSION_NUM
+PRODUCTVERSION  XSPEC32_VERSION_NUM
+FILEOS          0x40004L
+FILETYPE        0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription",  "xSpec32"
+            VALUE "FileVersion",      XSPEC32_VERSION_STR
+            VALUE "InternalName",     "xSpec32 launcher"
+            VALUE "OriginalFilename", "xSpec32.exe"
+            VALUE "ProductName",      "xSpec32"
+            VALUE "ProductVersion",   XSPEC32_VERSION_STR
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
